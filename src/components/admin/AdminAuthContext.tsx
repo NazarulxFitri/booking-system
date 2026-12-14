@@ -18,8 +18,10 @@ interface AdminAuthContextValue {
   user: AdminUser | null;
   loading: boolean;
   isDemoMode: boolean;
+  hasLiveDemoLogin: boolean;
   login: (email: string, password: string) => Promise<void>;
   loginDemo: () => void;
+  loginLiveDemo: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -29,8 +31,10 @@ const AdminAuthContext = createContext<AdminAuthContextValue>({
   user: null,
   loading: true,
   isDemoMode: true,
+  hasLiveDemoLogin: false,
   login: async () => {},
   loginDemo: () => {},
+  loginLiveDemo: async () => {},
   logout: async () => {},
 });
 
@@ -40,6 +44,9 @@ export function useAdminAuth() {
 
 export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   const isDemoMode = !isFirebaseConfigured();
+  const demoEmail = process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL?.trim() ?? '';
+  const demoPassword = process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD ?? '';
+  const hasLiveDemoLogin = Boolean(!isDemoMode && demoEmail && demoPassword);
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -89,9 +96,18 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const loginDemo = () => {
-    const demoEmail = 'admin@aureliastudio.my';
-    window.sessionStorage.setItem(DEMO_SESSION_KEY, demoEmail);
-    setUser({ email: demoEmail, isDemo: true });
+    const fallbackEmail = 'admin@aureliastudio.my';
+    window.sessionStorage.setItem(DEMO_SESSION_KEY, fallbackEmail);
+    setUser({ email: fallbackEmail, isDemo: true });
+  };
+
+  const loginLiveDemo = async () => {
+    if (!demoEmail || !demoPassword) {
+      throw new Error('Demo admin credentials are not configured.');
+    }
+    const auth = getFirebaseAuth();
+    if (!auth) throw new Error('Firebase Auth is not initialized.');
+    await signInWithEmailAndPassword(auth, demoEmail, demoPassword);
   };
 
   const logout = async () => {
@@ -108,8 +124,8 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const value = useMemo(
-    () => ({ user, loading, isDemoMode, login, loginDemo, logout }),
-    [user, loading, isDemoMode]
+    () => ({ user, loading, isDemoMode, hasLiveDemoLogin, login, loginDemo, loginLiveDemo, logout }),
+    [user, loading, isDemoMode, hasLiveDemoLogin]
   );
 
   return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>;

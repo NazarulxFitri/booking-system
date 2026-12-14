@@ -51,7 +51,13 @@ cp .env.example .env.local
    - Save and copy the **Preset Name**.
 4. Fill in `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET`, and `NEXT_PUBLIC_CLOUDINARY_FOLDER` in `.env.local`.
 
-### 4. Seed Initial Sample Data
+### 4. Optional: One-Click "Demo Admin Panel" Button (For Showcase Deployments)
+If you want visitors on a public demo site to enter `/admin` with one click:
+1. Create a dedicated demo user in **Firebase Console → Authentication → Users** (e.g. `demo@yourdomain.com`).
+2. Add `NEXT_PUBLIC_DEMO_ADMIN_EMAIL` and `NEXT_PUBLIC_DEMO_ADMIN_PASSWORD` in `.env.local` (and Vercel Environment Variables).
+3. A **Demo Admin Panel** button will automatically appear on `/admin/login`. *(Leave these blank on real client deployments so the button stays hidden!)*
+
+### 5. Seed Initial Sample Data
 1. Restart `npm run dev` and log in at `/admin/login` using the Firebase Auth email/password you created.
 2. On the Dashboard, click **Seed Default Data** once to populate starter CMS content, theme colors, business hours, and sample items in Firestore.
 

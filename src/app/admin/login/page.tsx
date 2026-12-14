@@ -17,17 +17,19 @@ import {
 } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
 import { useAdminAuth } from '@/components/admin/AdminAuthContext';
 import { useSiteConfig } from '@/components/providers/SiteProvider';
 
 export default function AdminLoginPage() {
-  const { user, isDemoMode, login, loginDemo } = useAdminAuth();
+  const { user, isDemoMode, hasLiveDemoLogin, login, loginDemo, loginLiveDemo } = useAdminAuth();
   const { siteConfig } = useSiteConfig();
   const router = useRouter();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -51,6 +53,23 @@ export default function AdminLoginPage() {
       );
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleLiveDemoLogin = async () => {
+    setError(null);
+    setDemoLoading(true);
+    try {
+      await loginLiveDemo();
+      router.replace('/admin');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Demo admin login failed. Check NEXT_PUBLIC_DEMO_ADMIN_EMAIL & PASSWORD.'
+      );
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -140,13 +159,36 @@ export default function AdminLoginPage() {
                       color="primary"
                       size="large"
                       fullWidth
+                      startIcon={<RocketLaunchOutlinedIcon />}
                       onClick={() => {
                         loginDemo();
                         router.replace('/admin');
                       }}
                     >
-                      Continue in Demo Admin Mode
+                      Demo Admin Panel
                     </Button>
+                  </>
+                )}
+
+                {!isDemoMode && hasLiveDemoLogin && (
+                  <>
+                    <Divider>OR</Divider>
+                    <Stack spacing={1}>
+                      <Button
+                        variant="outlined"
+                        color="primary"
+                        size="large"
+                        fullWidth
+                        startIcon={<RocketLaunchOutlinedIcon />}
+                        disabled={submitting || demoLoading}
+                        onClick={handleLiveDemoLogin}
+                      >
+                        {demoLoading ? 'Entering Demo Admin...' : 'Demo Admin Panel'}
+                      </Button>
+                      <Typography variant="caption" color="text.secondary" textAlign="center">
+                        One-click sign in using the showcase demo admin account
+                      </Typography>
+                    </Stack>
                   </>
                 )}
               </Stack>
