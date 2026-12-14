@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#EAF2EE"/>
+  <circle cx="320" cy="195" r="108" fill="#40916C" fill-opacity="0.16"/>
+  <path d="M235 215C260 165 300 155 320 155C340 155 380 165 405 215" stroke="#1B4332" stroke-width="10" stroke-linecap="round"/>
+  <path d="M262 242C282 208 308 202 320 202C332 202 358 208 378 242" stroke="#D4A373" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="320" cy="135" r="14" fill="#1B4332"/>
+  <text x="320" y="366" text-anchor="middle" fill="#1B4332" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Head &amp; Scalp Therapy</text>
+</svg>

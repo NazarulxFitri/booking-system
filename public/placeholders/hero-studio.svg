@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4332"/>
+      <stop offset="55%" stop-color="#2D6A4F"/>
+      <stop offset="100%" stop-color="#40916C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="52%">
+      <stop offset="0%" stop-color="#D4A373" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D4A373" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="960" height="640" rx="28" fill="url(#glow)"/>
+  <circle cx="710" cy="180" r="140" fill="#FAF9F6" fill-opacity="0.08"/>
+  <circle cx="240" cy="480" r="190" fill="#FAF9F6" fill-opacity="0.06"/>
+  <path d="M520 510C520 350 610 215 760 155C720 315 655 435 520 510Z" fill="#D4A373" fill-opacity="0.28"/>
+  <path d="M460 530C470 390 545 270 675 215C640 355 580 460 460 530Z" stroke="#FAF9F6" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="88" y="390" width="320" height="162" rx="20" fill="#FAF9F6" fill-opacity="0.12" stroke="#FAF9F6" stroke-opacity="0.22"/>
+  <circle cx="132" cy="436" r="18" fill="#D4A373"/>
+  <rect x="166" y="424" width="160" height="12" rx="6" fill="#FAF9F6" fill-opacity="0.9"/>
+  <rect x="166" y="446" width="110" height="8" rx="4" fill="#FAF9F6" fill-opacity="0.55"/>
+  <rect x="114" y="484" width="268" height="42" rx="12" fill="#FAF9F6" fill-opacity="0.18"/>
+  <text x="136" y="510" fill="#FAF9F6" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Instant Slot Confirmation · RM</text>
+</svg>

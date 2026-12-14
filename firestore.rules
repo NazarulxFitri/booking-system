@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // Public website CMS config, page copy, offerings & operating hours
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /pages/{pageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /offerings/{offeringId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /availability/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Slot locks: public can read taken times (no PII) & create new lock if free
+    match /slotLocks/{lockId} {
+      allow read: if true;
+      allow create: if !exists(/databases/$(database)/documents/slotLocks/$(lockId));
+      allow update, delete: if isAdmin();
+    }
+
+    // Bookings: guests can submit new bookings; only authenticated admin can read/manage
+    match /bookings/{bookingId} {
+      allow create: if request.resource.data.status == 'confirmed'
+                    && request.resource.data.customerName is string
+                    && request.resource.data.customerPhone is string
+                    && request.resource.data.customerEmail is string;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

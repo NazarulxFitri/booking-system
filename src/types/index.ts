@@ -1,0 +1,143 @@
+export interface SiteThemeConfig {
+  primaryColor: string;
+  secondaryColor: string;
+  backgroundColor: string;
+  surfaceColor: string;
+  mode: 'light' | 'dark';
+}
+
+export interface SiteConfig {
+  companyName: string;
+  tagline: string;
+  logoUrl: string;
+  theme: SiteThemeConfig;
+  header: {
+    homeLabel: string;
+    servicesLabel: string;
+    ctaText: string;
+  };
+  footer: {
+    description: string;
+    copyrightText: string;
+  };
+  contact: {
+    phone: string;
+    email: string;
+    address: string;
+    businessHoursSummary: string;
+    whatsappUrl: string;
+    instagramUrl: string;
+    facebookUrl: string;
+  };
+}
+
+export type HighlightIconKey = 'verified' | 'schedule' | 'support' | 'star';
+
+export interface HomeHighlight {
+  id: string;
+  title: string;
+  description: string;
+  icon: HighlightIconKey;
+}
+
+export interface HomePageContent {
+  hero: {
+    badgeText: string;
+    title: string;
+    subtitle: string;
+    ctaText: string;
+    secondaryCtaText: string;
+    imageUrl: string;
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    imageUrl: string;
+    highlights: HomeHighlight[];
+  };
+  featured: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    viewAllText: string;
+  };
+  ctaBanner: {
+    title: string;
+    body: string;
+    buttonText: string;
+  };
+}
+
+export interface ServicesPageContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  bannerImageUrl: string;
+  emptyMessage: string;
+}
+
+export interface Offering {
+  id: string;
+  isService: boolean;
+  name: string;
+  description: string;
+  price: number;
+  durationMinutes: number;
+  imageUrl: string;
+  isActive: boolean;
+  isFeatured: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type OfferingInput = Omit<Offering, 'id' | 'createdAt' | 'updatedAt'>;
+
+export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+
+export interface DaySchedule {
+  isOpen: boolean;
+  openTime: string; // "09:00"
+  closeTime: string; // "18:00"
+}
+
+export interface AvailabilitySchedule {
+  slotIntervalMinutes: number;
+  weeklyHours: Record<DayKey, DaySchedule>;
+  blockedDates: string[]; // ["2026-12-25"]
+}
+
+export type BookingStatus = 'confirmed' | 'completed' | 'cancelled';
+
+export interface Booking {
+  id: string;
+  referenceCode: string;
+  offeringId: string;
+  offeringName: string;
+  offeringType: 'service' | 'product';
+  unitPrice: number;
+  quantity: number;
+  totalPrice: number;
+  bookingDate: string | null; // "YYYY-MM-DD" for services
+  timeSlot: string | null; // "HH:mm" for services
+  durationMinutes: number | null;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  notes: string;
+  status: BookingStatus;
+  slotLockId: string | null;
+  createdAt: string;
+}
+
+export interface CreateBookingInput {
+  offering: Offering;
+  quantity: number;
+  bookingDate: string | null;
+  timeSlot: string | null;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  notes: string;
+}
