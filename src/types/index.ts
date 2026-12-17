@@ -6,6 +6,19 @@ export interface SiteThemeConfig {
   mode: 'light' | 'dark';
 }
 
+export interface SiteSeoConfig {
+  siteTitle: string;
+  servicesPageTitle: string;
+  adminPageTitle: string;
+  metaDescription: string;
+  servicesMetaDescription: string;
+  keywords: string;
+  ogImageUrl: string;
+  faviconUrl: string;
+  canonicalUrl: string;
+  robotsIndex: boolean;
+}
+
 export interface SiteConfig {
   companyName: string;
   tagline: string;
@@ -29,6 +42,7 @@ export interface SiteConfig {
     instagramUrl: string;
     facebookUrl: string;
   };
+  seo: SiteSeoConfig;
 }
 
 export type HighlightIconKey = 'verified' | 'schedule' | 'support' | 'star';

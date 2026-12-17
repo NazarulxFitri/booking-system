@@ -88,28 +88,42 @@ function generateId(prefix: string): string {
 export async function getSiteConfig(): Promise<SiteConfig> {
   const db = getFirebaseDb();
   if (!db) {
-    return readLS<SiteConfig>(LS_KEYS.siteConfig, DEFAULT_SITE_CONFIG);
+    const local = readLS<Partial<SiteConfig>>(LS_KEYS.siteConfig, DEFAULT_SITE_CONFIG);
+    return {
+      ...DEFAULT_SITE_CONFIG,
+      ...local,
+      theme: { ...DEFAULT_SITE_CONFIG.theme, ...(local.theme ?? {}) },
+      header: { ...DEFAULT_SITE_CONFIG.header, ...(local.header ?? {}) },
+      footer: { ...DEFAULT_SITE_CONFIG.footer, ...(local.footer ?? {}) },
+      contact: { ...DEFAULT_SITE_CONFIG.contact, ...(local.contact ?? {}) },
+      seo: { ...DEFAULT_SITE_CONFIG.seo, ...(local.seo ?? {}) },
+    };
   }
   const snap = await getDoc(doc(db, 'siteConfig', 'main'));
   if (!snap.exists()) return DEFAULT_SITE_CONFIG;
+  const data = snap.data() as Partial<SiteConfig>;
   return {
     ...DEFAULT_SITE_CONFIG,
-    ...(snap.data() as Partial<SiteConfig>),
+    ...data,
     theme: {
       ...DEFAULT_SITE_CONFIG.theme,
-      ...((snap.data() as Partial<SiteConfig>).theme ?? {}),
+      ...(data.theme ?? {}),
     },
     header: {
       ...DEFAULT_SITE_CONFIG.header,
-      ...((snap.data() as Partial<SiteConfig>).header ?? {}),
+      ...(data.header ?? {}),
     },
     footer: {
       ...DEFAULT_SITE_CONFIG.footer,
-      ...((snap.data() as Partial<SiteConfig>).footer ?? {}),
+      ...(data.footer ?? {}),
     },
     contact: {
       ...DEFAULT_SITE_CONFIG.contact,
-      ...((snap.data() as Partial<SiteConfig>).contact ?? {}),
+      ...(data.contact ?? {}),
+    },
+    seo: {
+      ...DEFAULT_SITE_CONFIG.seo,
+      ...(data.seo ?? {}),
     },
   };
 }

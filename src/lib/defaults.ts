@@ -37,6 +37,20 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     instagramUrl: 'https://instagram.com',
     facebookUrl: 'https://facebook.com',
   },
+  seo: {
+    siteTitle: 'Aurelia Studio — Online Booking & Company Website',
+    servicesPageTitle: 'Services & Products | Aurelia Studio',
+    adminPageTitle: 'Admin Panel | Aurelia Studio',
+    metaDescription:
+      'Book tailored wellness services online with real-time slot availability or reserve curated studio essentials in RM. Instant confirmation, zero waiting.',
+    servicesMetaDescription:
+      'Browse our full catalog of bookable services and curated products with transparent RM pricing and instant online booking.',
+    keywords: 'online booking, appointment booking, wellness studio, Kuala Lumpur, Malaysia',
+    ogImageUrl: '',
+    faviconUrl: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+  },
 };
 
 export const DEFAULT_HOME_CONTENT: HomePageContent = {

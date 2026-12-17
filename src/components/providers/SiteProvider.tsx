@@ -64,13 +64,60 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     try {
       const cached = window.sessionStorage.getItem(SITE_CONFIG_CACHE_KEY);
       if (cached) {
-        setSiteConfig(JSON.parse(cached) as SiteConfig);
+        const parsed = JSON.parse(cached) as Partial<SiteConfig>;
+        setSiteConfig({
+          ...DEFAULT_SITE_CONFIG,
+          ...parsed,
+          theme: { ...DEFAULT_SITE_CONFIG.theme, ...(parsed.theme ?? {}) },
+          header: { ...DEFAULT_SITE_CONFIG.header, ...(parsed.header ?? {}) },
+          footer: { ...DEFAULT_SITE_CONFIG.footer, ...(parsed.footer ?? {}) },
+          contact: { ...DEFAULT_SITE_CONFIG.contact, ...(parsed.contact ?? {}) },
+          seo: { ...DEFAULT_SITE_CONFIG.seo, ...(parsed.seo ?? {}) },
+        });
       }
     } catch {
       // ignore storage errors
     }
     refreshSiteConfig();
   }, [refreshSiteConfig]);
+
+  // Keep browser tab title, meta description & favicon in sync after live CMS edits
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const seo = siteConfig.seo ?? DEFAULT_SITE_CONFIG.seo;
+
+    let nextTitle = seo.siteTitle || `${siteConfig.companyName} — Online Booking & Company Website`;
+    let nextDesc = seo.metaDescription || '';
+
+    if (pathname?.startsWith('/admin')) {
+      nextTitle = seo.adminPageTitle || `Admin Panel | ${siteConfig.companyName}`;
+    } else if (pathname === '/services') {
+      nextTitle = seo.servicesPageTitle || `Services & Products | ${siteConfig.companyName}`;
+      nextDesc = seo.servicesMetaDescription || seo.metaDescription || '';
+    }
+
+    document.title = nextTitle;
+
+    if (nextDesc) {
+      let metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.name = 'description';
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.content = nextDesc;
+    }
+
+    if (seo.faviconUrl) {
+      let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.href = seo.faviconUrl;
+    }
+  }, [siteConfig, pathname]);
 
   const theme = useMemo(() => {
     const primary = safeHex(siteConfig.theme.primaryColor, DEFAULT_SITE_CONFIG.theme.primaryColor);

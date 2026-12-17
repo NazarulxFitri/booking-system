@@ -31,6 +31,7 @@ import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import { useAdminAuth } from '@/components/admin/AdminAuthContext';
 import { useSiteConfig } from '@/components/providers/SiteProvider';
@@ -71,6 +72,11 @@ const CMS_NAV = [
     label: 'Services Page Content',
     href: '/admin/cms/services',
     icon: <StorefrontOutlinedIcon fontSize="small" />,
+  },
+  {
+    label: 'SEO & Metadata',
+    href: '/admin/cms/seo',
+    icon: <SearchRoundedIcon fontSize="small" />,
   },
 ];
 
