@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { ServicesView } from '@/components/public/ServicesView';
-import { getServerSiteConfig } from '@/lib/serverSiteConfig';
+import {
+  getServerActiveOfferings,
+  getServerServicesPageContent,
+  getServerSiteConfig,
+} from '@/lib/serverSiteConfig';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getServerSiteConfig();
@@ -29,6 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ServicesPage() {
-  return <ServicesView />;
+export default async function ServicesPage() {
+  const [initialContent, initialOfferings] = await Promise.all([
+    getServerServicesPageContent(),
+    getServerActiveOfferings(),
+  ]);
+
+  return <ServicesView initialContent={initialContent} initialOfferings={initialOfferings} />;
 }

@@ -7,16 +7,49 @@ import type {
   SiteConfig,
 } from '@/types';
 
+const IMG_HERO_CAT =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797503618/booking-systems/demo/kbgzxdvmg9qsqdhr36si.jpg';
+const IMG_ABOUT_PETS =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797503633/booking-systems/demo/pzdtuehxgqcj2qttvt5c.avif';
+const IMG_GROOMING =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797504006/booking-systems/demo/rfk7udw62yhdashy76es.jpg';
+const IMG_NEUTERING =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797504102/booking-systems/demo/g7aibfxg2wq93walx0oi.jpg';
+const IMG_CAT_PEEK =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797699438/booking-systems/demo/ti5qj8kuxbs71rhv1ocg.jpg';
+const IMG_CAT_CREAM =
+  'https://res.cloudinary.com/fa0i3lli/image/upload/v1797699444/booking-systems/demo/dzqtxx0b3p80jurwttoj.jpg';
+
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
-  companyName: 'Aurelia Studio',
-  tagline: 'Modern Wellness & Lifestyle',
+  companyName: 'Pawfect Care',
+  tagline: 'Pet Grooming, Boarding & Wellness',
   logoUrl: '',
   theme: {
-    primaryColor: '#1B4332',
-    secondaryColor: '#D4A373',
-    backgroundColor: '#FAF9F6',
+    primaryColor: '#B87A82',
+    secondaryColor: '#EDE0D4',
+    backgroundColor: '#FFF8F0',
     surfaceColor: '#FFFFFF',
     mode: 'light',
+    buttons: {
+      primaryBg: '#FADADD',
+      primaryText: '#3D2E2E',
+      primaryHoverBg: '#F2C4C9',
+      secondaryBg: '#EDE0D4',
+      secondaryText: '#3D2E2E',
+      secondaryHoverBg: '#E0CEBE',
+      outlinedBorderColor: '#B8B8B8',
+      outlinedTextColor: '#3D2E2E',
+      radius: 'soft',
+      shadow: 'none',
+      uppercase: false,
+    },
+    ui: {
+      fontStyle: 'editorial',
+      cardRadius: 'rounded',
+      cardStyle: 'outlined',
+      textColor: '#3D2E2E',
+      mutedTextColor: '#7A7270',
+    },
   },
   header: {
     homeLabel: 'Home',
@@ -25,12 +58,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   footer: {
     description:
-      'Thoughtfully crafted treatments and botanical essentials designed to restore calm, balance, and everyday confidence.',
-    copyrightText: '© 2026 Aurelia Studio. All rights reserved.',
+      'Gentle pet grooming, vet-supervised neutering, cozy air-conditioned boarding, and preventative deworming designed around your pet’s comfort and safety.',
+    copyrightText: '© 2026 Pawfect Care. All rights reserved.',
   },
   contact: {
     phone: '+60 12-345 6789',
-    email: 'hello@aureliastudio.my',
+    email: 'hello@pawfectcare.my',
     address: 'No. 28, Jalan Telawi 3, Bangsar, 59100 Kuala Lumpur',
     businessHoursSummary: 'Mon – Sat: 9:00 AM – 6:00 PM (Sun Closed)',
     whatsappUrl: 'https://wa.me/60123456789',
@@ -38,15 +71,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     facebookUrl: 'https://facebook.com',
   },
   seo: {
-    siteTitle: 'Aurelia Studio — Online Booking & Company Website',
-    servicesPageTitle: 'Services & Products | Aurelia Studio',
-    adminPageTitle: 'Admin Panel | Aurelia Studio',
+    siteTitle: 'Pawfect Care — Pet Grooming, Boarding, Neutering & Worming Booking',
+    servicesPageTitle: 'Pet Services & Essentials | Pawfect Care',
+    adminPageTitle: 'Admin Panel | Pawfect Care',
     metaDescription:
-      'Book tailored wellness services online with real-time slot availability or reserve curated studio essentials in RM. Instant confirmation, zero waiting.',
+      'Book pet grooming, safe neutering, cozy boarding stays, and routine deworming online with real-time slot availability and transparent RM pricing.',
     servicesMetaDescription:
-      'Browse our full catalog of bookable services and curated products with transparent RM pricing and instant online booking.',
-    keywords: 'online booking, appointment booking, wellness studio, Kuala Lumpur, Malaysia',
-    ogImageUrl: '',
+      'Explore our full pet service menu — grooming, neutering, boarding, and worming — plus curated pet care essentials in RM.',
+    keywords:
+      'pet grooming, cat boarding, pet neutering, pet deworming, pet service booking, Kuala Lumpur, Malaysia',
+    ogImageUrl: IMG_HERO_CAT,
     faviconUrl: '',
     canonicalUrl: '',
     robotsIndex: true,
@@ -55,78 +89,78 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
 
 export const DEFAULT_HOME_CONTENT: HomePageContent = {
   hero: {
-    badgeText: 'Instant Online Booking · Kuala Lumpur',
-    title: 'Elevate Your Everyday Ritual with Seamless Booking',
+    badgeText: 'Instant Online Pet Booking · Kuala Lumpur',
+    title: 'Gentle, Loving Care for Every Furry Friend',
     subtitle:
-      'Reserve tailored wellness sessions or shop our curated studio essentials online. Instant confirmation, transparent RM pricing, and zero waiting.',
-    ctaText: 'Explore & Book Now',
+      'Book pet grooming, safe neutering appointments, cozy boarding stays, and routine deworming online. Instant confirmation, transparent RM pricing, and zero waiting.',
+    ctaText: 'Book a Pet Service',
     secondaryCtaText: 'Browse Services',
-    imageUrl: '/placeholders/hero-studio.svg',
+    imageUrl: IMG_HERO_CAT,
   },
   about: {
-    eyebrow: 'WHY CHOOSE US',
-    title: 'Crafted Experience, Effortless Scheduling',
-    body: 'Whether you are visiting our Bangsar studio for a restorative session or picking up small-batch essentials, every detail is designed around your comfort and schedule.',
-    imageUrl: '/placeholders/about-studio.svg',
+    eyebrow: 'WHY PET PARENTS TRUST US',
+    title: 'Stress-Free Visits, Tailored Pet Care',
+    body: 'Whether your cat or dog is coming in for a refreshing grooming spa, vet-supervised neutering, a cozy boarding stay, or routine deworming, our trained pet handlers keep every visit calm, hygienic, and full of love.',
+    imageUrl: IMG_ABOUT_PETS,
     highlights: [
       {
         id: 'h1',
-        title: 'Certified Specialists',
+        title: 'Trained Handlers & Vet Care',
         description:
-          'Every treatment is delivered by trained practitioners using gentle, skin-safe botanicals.',
+          'Fear-free handling by experienced groomers and licensed vet partners for cats and dogs of every temperament.',
         icon: 'verified',
       },
       {
         id: 'h2',
-        title: 'Real-Time Availability',
+        title: 'Real-Time Slot Booking',
         description:
-          'See open slots immediately and lock in your appointment with instant confirmation.',
+          'See open appointment slots immediately and lock in your pet’s drop-off time with instant confirmation.',
         icon: 'schedule',
       },
       {
         id: 'h3',
         title: 'Transparent RM Pricing',
         description:
-          'No hidden fees or complicated packages. Pay conveniently when you visit our studio.',
+          'Clear, upfront pricing with no hidden surcharges. Pay conveniently when you drop off or pick up your pet.',
         icon: 'star',
       },
     ],
   },
   featured: {
-    eyebrow: 'FEATURED OFFERINGS',
-    title: 'Popular Services & Studio Essentials',
+    eyebrow: 'FEATURED PET SERVICES',
+    title: 'Popular Grooming, Boarding & Wellness Care',
     subtitle:
-      'Book an upcoming time slot for our signature treatments or reserve our curated products in seconds.',
+      'Reserve a date and time slot for grooming, neutering, boarding, or deworming — or pick up gentle pet care essentials.',
     viewAllText: 'View All Services & Products',
   },
   ctaBanner: {
-    title: 'Ready to Reserve Your Next Session?',
-    body: 'Pick your preferred service, choose an available time slot, and receive instant confirmation — no account required.',
+    title: 'Ready to Pamper Your Pet?',
+    body: 'Pick a service, select an open date and time slot, and get instant booking confirmation — no account required.',
     buttonText: 'Book an Appointment',
   },
 };
 
 export const DEFAULT_SERVICES_CONTENT: ServicesPageContent = {
-  eyebrow: 'OUR CATALOG',
-  title: 'Services & Curated Products',
+  eyebrow: 'PET CARE MENU',
+  title: 'Pet Services & Care Essentials',
   subtitle:
-    'Book a date and time slot for our studio services, or reserve our hand-selected products for pickup.',
-  bannerImageUrl: '/placeholders/services-banner.svg',
-  emptyMessage: 'No services or products are currently available. Please check back soon!',
+    'Book a date and time slot for grooming, neutering, boarding, or worming — or reserve our curated pet essentials for pickup.',
+  bannerImageUrl: IMG_CAT_PEEK,
+  emptyMessage: 'No pet services or products are currently available. Please check back soon!',
 };
 
 const nowIso = new Date().toISOString();
 
 export const DEFAULT_OFFERINGS: Offering[] = [
   {
-    id: 'srv-signature-facial',
+    id: 'srv-pet-grooming',
     isService: true,
-    name: 'Signature Botanical Facial',
+    name: 'Full Pet Grooming',
     description:
-      'A deeply hydrating 60-minute facial combining gentle enzymatic exfoliation, lymphatic drainage massage, and soothing botanical serum.',
-    price: 168,
-    durationMinutes: 60,
-    imageUrl: '/placeholders/service-facial.svg',
+      'Complete spa bath with hypoallergenic shampoo, gentle blow-dry, full coat brushing, nail trimming, ear cleaning, and sanitary trim for cats & dogs.',
+    price: 120,
+    durationMinutes: 90,
+    imageUrl: IMG_GROOMING,
     isActive: true,
     isFeatured: true,
     sortOrder: 1,
@@ -134,14 +168,14 @@ export const DEFAULT_OFFERINGS: Offering[] = [
     updatedAt: nowIso,
   },
   {
-    id: 'srv-aromatherapy-massage',
+    id: 'srv-pet-neutering',
     isService: true,
-    name: 'Aromatherapy Deep Relief Massage',
+    name: 'Pet Neutering & Spaying',
     description:
-      'Full-body tension release using warm essential oils tailored to ease neck, shoulder, and lower back stiffness.',
-    price: 210,
-    durationMinutes: 90,
-    imageUrl: '/placeholders/service-massage.svg',
+      'Safe vet-supervised neutering/spaying package including pre-procedure health check, sterile surgery, pain relief, and post-op care guidance.',
+    price: 180,
+    durationMinutes: 60,
+    imageUrl: IMG_NEUTERING,
     isActive: true,
     isFeatured: true,
     sortOrder: 2,
@@ -149,47 +183,62 @@ export const DEFAULT_OFFERINGS: Offering[] = [
     updatedAt: nowIso,
   },
   {
-    id: 'srv-scalp-therapy',
+    id: 'srv-pet-boarding',
     isService: true,
-    name: 'Revitalising Head & Scalp Therapy',
+    name: 'Cozy Pet Boarding (Per Night)',
     description:
-      'Calming acupressure scalp massage with rosemary mist and warm steam towel compress to refresh tired minds.',
-    price: 115,
-    durationMinutes: 45,
-    imageUrl: '/placeholders/service-scalp.svg',
+      'Clean, air-conditioned private suites with scheduled meals, supervised playtime, litter/walk care, and daily photo updates while you travel.',
+    price: 65,
+    durationMinutes: 60,
+    imageUrl: IMG_CAT_PEEK,
     isActive: true,
-    isFeatured: false,
+    isFeatured: true,
     sortOrder: 3,
     createdAt: nowIso,
     updatedAt: nowIso,
   },
   {
-    id: 'prd-repair-serum',
-    isService: false,
-    name: 'Botanical Glow Repair Serum (30ml)',
+    id: 'srv-pet-worming',
+    isService: true,
+    name: 'Deworming & Parasite Care',
     description:
-      'Lightweight daily serum formulated with niacinamide, centella, and cold-pressed camellia oil for radiant, balanced skin.',
-    price: 89,
-    durationMinutes: 0,
-    imageUrl: '/placeholders/product-serum.svg',
+      'Gentle weight-based internal deworming treatment plus a thorough flea, tick, and coat wellness check to keep your pet protected year-round.',
+    price: 45,
+    durationMinutes: 30,
+    imageUrl: IMG_CAT_CREAM,
     isActive: true,
-    isFeatured: true,
+    isFeatured: false,
     sortOrder: 4,
     createdAt: nowIso,
     updatedAt: nowIso,
   },
   {
-    id: 'prd-cedar-candle',
+    id: 'prd-oatmeal-shampoo',
     isService: false,
-    name: 'Cedarwood & Bergamot Soy Candle',
+    name: 'Gentle Oatmeal Pet Shampoo (250ml)',
     description:
-      'Hand-poured natural soy wax candle with crisp bergamot and warm Atlas cedarwood notes. Up to 45 hours burn time.',
-    price: 65,
+      'Soap-free soothing oat and chamomile wash crafted for sensitive skin, itch relief, and a soft, fresh-smelling coat at home.',
+    price: 48,
     durationMinutes: 0,
-    imageUrl: '/placeholders/product-candle.svg',
+    imageUrl: IMG_CAT_CREAM,
     isActive: true,
     isFeatured: false,
     sortOrder: 5,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  },
+  {
+    id: 'prd-coat-treats',
+    isService: false,
+    name: 'Salmon & Biotin Coat Treats (120g)',
+    description:
+      'Natural freeze-dried salmon bites enriched with biotin and omega-3 to support glossy fur, healthy skin, and happy reward sessions.',
+    price: 32,
+    durationMinutes: 0,
+    imageUrl: IMG_CAT_PEEK,
+    isActive: true,
+    isFeatured: false,
+    sortOrder: 6,
     createdAt: nowIso,
     updatedAt: nowIso,
   },

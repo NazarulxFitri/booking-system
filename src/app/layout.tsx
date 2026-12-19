@@ -47,16 +47,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialSiteConfig = await getServerSiteConfig();
+
   return (
     <html lang="en">
       <body>
         <AppRouterCacheProvider options={{ key: 'mui' }}>
-          <SiteProvider>{children}</SiteProvider>
+          <SiteProvider initialSiteConfig={initialSiteConfig}>{children}</SiteProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

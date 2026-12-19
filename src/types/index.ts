@@ -1,9 +1,39 @@
+export type ButtonRadiusPreset = 'sharp' | 'rounded' | 'soft' | 'pill';
+export type ButtonShadowPreset = 'none' | 'subtle' | 'elevated';
+export type CardRadiusPreset = 'sharp' | 'rounded' | 'extra';
+export type CardStylePreset = 'outlined' | 'elevated' | 'flat';
+export type FontStylePreset = 'modern' | 'editorial' | 'geometric' | 'classic';
+
+export interface SiteButtonThemeConfig {
+  primaryBg: string;
+  primaryText: string;
+  primaryHoverBg: string;
+  secondaryBg: string;
+  secondaryText: string;
+  secondaryHoverBg: string;
+  outlinedBorderColor: string;
+  outlinedTextColor: string;
+  radius: ButtonRadiusPreset;
+  shadow: ButtonShadowPreset;
+  uppercase: boolean;
+}
+
+export interface SiteUiThemeConfig {
+  fontStyle: FontStylePreset;
+  cardRadius: CardRadiusPreset;
+  cardStyle: CardStylePreset;
+  textColor: string;
+  mutedTextColor: string;
+}
+
 export interface SiteThemeConfig {
   primaryColor: string;
   secondaryColor: string;
   backgroundColor: string;
   surfaceColor: string;
   mode: 'light' | 'dark';
+  buttons: SiteButtonThemeConfig;
+  ui: SiteUiThemeConfig;
 }
 
 export interface SiteSeoConfig {

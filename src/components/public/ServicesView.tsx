@@ -17,6 +17,7 @@ import {
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { getOfferings, getServicesPageContent } from '@/lib/dataService';
 import { DEFAULT_SERVICES_CONTENT } from '@/lib/defaults';
+import { isFirebaseConfigured } from '@/lib/firebase';
 import { PublicShell } from '@/components/public/PublicShell';
 import { OfferingCard } from '@/components/public/OfferingCard';
 import { BookingDialog } from '@/components/public/BookingDialog';
@@ -24,10 +25,18 @@ import type { Offering, ServicesPageContent } from '@/types';
 
 type FilterTab = 'all' | 'services' | 'products';
 
-export function ServicesView() {
-  const [pageContent, setPageContent] = useState<ServicesPageContent>(DEFAULT_SERVICES_CONTENT);
-  const [offerings, setOfferings] = useState<Offering[]>([]);
-  const [loading, setLoading] = useState(true);
+interface ServicesViewProps {
+  initialContent?: ServicesPageContent;
+  initialOfferings?: Offering[];
+}
+
+export function ServicesView({ initialContent, initialOfferings }: ServicesViewProps) {
+  const hasServerData = Boolean(initialContent && initialOfferings);
+  const [pageContent, setPageContent] = useState<ServicesPageContent>(
+    initialContent ?? DEFAULT_SERVICES_CONTENT
+  );
+  const [offerings, setOfferings] = useState<Offering[]>(initialOfferings ?? []);
+  const [loading, setLoading] = useState(!hasServerData);
 
   const [tab, setTab] = useState<FilterTab>('all');
   const [search, setSearch] = useState('');
@@ -36,6 +45,9 @@ export function ServicesView() {
   const [selectedOffering, setSelectedOffering] = useState<Offering | null>(null);
 
   useEffect(() => {
+    if (hasServerData && isFirebaseConfigured()) {
+      return;
+    }
     let mounted = true;
     (async () => {
       try {
@@ -55,7 +67,7 @@ export function ServicesView() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [hasServerData]);
 
   const filteredOfferings = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -85,29 +85,22 @@ function generateId(prefix: string): string {
 // SITE CONFIG (Brand, Theme, Header, Footer, Contact)
 // ============================================================================
 
-export async function getSiteConfig(): Promise<SiteConfig> {
-  const db = getFirebaseDb();
-  if (!db) {
-    const local = readLS<Partial<SiteConfig>>(LS_KEYS.siteConfig, DEFAULT_SITE_CONFIG);
-    return {
-      ...DEFAULT_SITE_CONFIG,
-      ...local,
-      theme: { ...DEFAULT_SITE_CONFIG.theme, ...(local.theme ?? {}) },
-      header: { ...DEFAULT_SITE_CONFIG.header, ...(local.header ?? {}) },
-      footer: { ...DEFAULT_SITE_CONFIG.footer, ...(local.footer ?? {}) },
-      contact: { ...DEFAULT_SITE_CONFIG.contact, ...(local.contact ?? {}) },
-      seo: { ...DEFAULT_SITE_CONFIG.seo, ...(local.seo ?? {}) },
-    };
-  }
-  const snap = await getDoc(doc(db, 'siteConfig', 'main'));
-  if (!snap.exists()) return DEFAULT_SITE_CONFIG;
-  const data = snap.data() as Partial<SiteConfig>;
+function mergeSiteConfig(partial: Partial<SiteConfig> | null | undefined): SiteConfig {
+  const data = partial ?? {};
   return {
     ...DEFAULT_SITE_CONFIG,
     ...data,
     theme: {
       ...DEFAULT_SITE_CONFIG.theme,
       ...(data.theme ?? {}),
+      buttons: {
+        ...DEFAULT_SITE_CONFIG.theme.buttons,
+        ...(data.theme?.buttons ?? {}),
+      },
+      ui: {
+        ...DEFAULT_SITE_CONFIG.theme.ui,
+        ...(data.theme?.ui ?? {}),
+      },
     },
     header: {
       ...DEFAULT_SITE_CONFIG.header,
@@ -126,6 +119,17 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       ...(data.seo ?? {}),
     },
   };
+}
+
+export async function getSiteConfig(): Promise<SiteConfig> {
+  const db = getFirebaseDb();
+  if (!db) {
+    const local = readLS<Partial<SiteConfig>>(LS_KEYS.siteConfig, DEFAULT_SITE_CONFIG);
+    return mergeSiteConfig(local);
+  }
+  const snap = await getDoc(doc(db, 'siteConfig', 'main'));
+  if (!snap.exists()) return DEFAULT_SITE_CONFIG;
+  return mergeSiteConfig(snap.data() as Partial<SiteConfig>);
 }
 
 export async function saveSiteConfig(config: SiteConfig): Promise<void> {
@@ -484,7 +488,11 @@ export async function seedInitialData(): Promise<void> {
     return;
   }
 
+  const existingOfferings = await getDocs(collection(db, 'offerings'));
   const batch = writeBatch(db);
+  for (const oldDoc of existingOfferings.docs) {
+    batch.delete(oldDoc.ref);
+  }
   batch.set(doc(db, 'siteConfig', 'main'), DEFAULT_SITE_CONFIG);
   batch.set(doc(db, 'pages', 'home'), DEFAULT_HOME_CONTENT);
   batch.set(doc(db, 'pages', 'services'), DEFAULT_SERVICES_CONTENT);

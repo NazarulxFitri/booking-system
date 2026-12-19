@@ -22,6 +22,7 @@ import SupportAgentRoundedIcon from '@mui/icons-material/SupportAgentRounded';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import { getHomePageContent, getOfferings } from '@/lib/dataService';
 import { DEFAULT_HOME_CONTENT } from '@/lib/defaults';
+import { isFirebaseConfigured } from '@/lib/firebase';
 import { PublicShell } from '@/components/public/PublicShell';
 import { OfferingCard } from '@/components/public/OfferingCard';
 import { BookingDialog } from '@/components/public/BookingDialog';
@@ -41,15 +42,26 @@ function renderHighlightIcon(icon: HighlightIconKey) {
   }
 }
 
-export function HomeView() {
-  const [content, setContent] = useState<HomePageContent>(DEFAULT_HOME_CONTENT);
-  const [offerings, setOfferings] = useState<Offering[]>([]);
-  const [loading, setLoading] = useState(true);
+interface HomeViewProps {
+  initialContent?: HomePageContent;
+  initialOfferings?: Offering[];
+}
+
+export function HomeView({ initialContent, initialOfferings }: HomeViewProps) {
+  const hasServerData = Boolean(initialContent && initialOfferings);
+  const [content, setContent] = useState<HomePageContent>(initialContent ?? DEFAULT_HOME_CONTENT);
+  const [offerings, setOfferings] = useState<Offering[]>(initialOfferings ?? []);
+  const [loading, setLoading] = useState(!hasServerData);
 
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedOffering, setSelectedOffering] = useState<Offering | null>(null);
 
   useEffect(() => {
+    // When live Firebase SSR already pre-loaded the page, skip client refetch to avoid any flicker.
+    // In Local Demo Mode (no Firebase), hydrate from localStorage so CMS edits show up.
+    if (hasServerData && isFirebaseConfigured()) {
+      return;
+    }
     let mounted = true;
     (async () => {
       try {
@@ -69,7 +81,7 @@ export function HomeView() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [hasServerData]);
 
   const featuredOfferings = useMemo(() => {
     const featured = offerings.filter((o) => o.isFeatured);
@@ -93,8 +105,7 @@ export function HomeView() {
                   <Chip
                     label={content.hero.badgeText}
                     color="secondary"
-                    variant="outlined"
-                    sx={{ fontWeight: 700, borderRadius: 2 }}
+                    sx={{ fontWeight: 700 }}
                   />
                 )}
                 <Typography
@@ -225,9 +236,7 @@ export function HomeView() {
                   variant="outlined"
                   sx={{
                     height: '100%',
-                    borderRadius: 3,
                     bgcolor: 'background.default',
-                    borderColor: 'divider',
                   }}
                 >
                   <CardContent sx={{ p: 3 }}>
